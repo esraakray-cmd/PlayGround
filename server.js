@@ -7,7 +7,7 @@ const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charse
 http.createServer(async (req,res)=>{
   try {
     const url = new URL(req.url, 'http://localhost');
-    let file = path.join(root, url.pathname === '/' ? 'public/index.html' : 'public'+decodeURIComponent(url.pathname));
+    let file = path.join(root, url.pathname === '/' ? 'dist/index.html' : 'dist'+decodeURIComponent(url.pathname));
     if ((await stat(file)).isDirectory()) file = path.join(file,'index.html');
     const data = await readFile(file);
     res.writeHead(200, {'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache'});
